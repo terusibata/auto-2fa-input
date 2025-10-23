@@ -1,33 +1,114 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# 2FA 自動入力ブラウザ拡張機能
 
-## Getting Started
+Plasmoを使った、2段階認証（2FA）コードを自動入力するブラウザ拡張機能です。
 
-First, run the development server:
+## 機能
+
+- 認証キー（シークレットキー）の登録・編集・削除
+- 6桁の2FAコードのリアルタイム生成
+- コードの残り有効時間の表示
+- Webページ上での2FA入力フィールドの自動検出
+- ワンクリックまたはショートカットキーでの自動入力
+- Tailwind CSSによる美しいUI
+
+## インストール
+
+### 依存関係のインストール
 
 ```bash
-pnpm dev
-# or
+npm install
+```
+
+### ビルド
+
+#### 開発モード
+```bash
 npm run dev
 ```
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
-
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
-
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
-
-## Making production build
-
-Run the following:
-
+#### プロダクションビルド
 ```bash
-pnpm build
-# or
 npm run build
 ```
 
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
+ビルドされた拡張機能は `build/chrome-mv3-prod/` ディレクトリに出力されます。
 
-## Submit to the webstores
+### ブラウザへのインストール
 
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+1. Chromeで `chrome://extensions/` を開く
+2. 右上の「デベロッパーモード」をONにする
+3. 「パッケージ化されていない拡張機能を読み込む」をクリック
+4. `build/chrome-mv3-prod/` ディレクトリを選択
+
+## 使い方
+
+### 1. 認証キーの登録
+
+1. ブラウザのツールバーにある拡張機能アイコンをクリック
+2. 「+ 新しい認証キーを追加」ボタンをクリック
+3. 名前とシークレットキーを入力して「追加」をクリック
+
+**シークレットキーの取得方法:**
+- 2段階認証を設定する際に表示されるQRコードの下にある文字列
+- または既存の認証アプリ（Google Authenticator、Microsoft Authenticatorなど）でQRコードをスキャンした際に表示されるキー
+
+### 2. 2FAコードの確認
+
+- 拡張機能のポップアップを開くと、登録したすべての認証キーの6桁コードが表示されます
+- コードは30秒ごとに自動更新されます
+- コードをクリックするとクリップボードにコピーされます
+
+### 3. 自動入力
+
+Webページ上で2FA入力フィールドにフォーカスすると：
+
+- **方法1**: 表示される「2FA自動入力」ボタンをクリック
+- **方法2**: `Ctrl+Shift+V`（Macは`Cmd+Shift+V`）を押す
+
+### 4. 認証キーの編集・削除
+
+- ポップアップで各認証キーの「編集」ボタンをクリックして編集
+- 「削除」ボタンで不要なキーを削除
+
+## 技術スタック
+
+- **Plasmo**: ブラウザ拡張機能フレームワーク
+- **React**: UIフレームワーク
+- **TypeScript**: 型安全な開発
+- **Tailwind CSS**: スタイリング
+- **OTPAuth**: TOTP（Time-based One-Time Password）生成
+- **@plasmohq/storage**: データ永続化
+
+## プロジェクト構造
+
+```
+.
+├── popup.tsx                 # メインのポップアップUI
+├── content.tsx               # コンテンツスクリプト（自動入力機能）
+├── types.ts                  # TypeScript型定義
+├── components/
+│   ├── AuthKeyItem.tsx      # 認証キー表示コンポーネント
+│   └── AuthKeyForm.tsx      # 認証キー追加・編集フォーム
+├── utils/
+│   ├── storage.ts           # ストレージ操作
+│   └── otp.ts               # OTPコード生成
+├── style.css                # Tailwind CSSエントリーポイント
+├── tailwind.config.js       # Tailwind設定
+└── postcss.config.js        # PostCSS設定
+```
+
+## セキュリティ
+
+- すべての認証キーはブラウザのローカルストレージに保存されます
+- データはネットワーク経由で送信されません
+- コードはすべてクライアント側で生成されます
+
+## 注意事項
+
+- シークレットキーは安全に管理してください
+- 元の2段階認証アプリも削除せずに保持することをお勧めします
+- この拡張機能は補助ツールとしてご利用ください
+
+## ライセンス
+
+このプロジェクトはMITライセンスの下でライセンスされています。
