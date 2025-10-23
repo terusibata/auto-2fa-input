@@ -1,8 +1,8 @@
 {
   "name": "auto-2fa-input",
-  "displayName": "Auto 2fa input",
+  "displayName": "2FA Authenticator - Auto Input",
   "version": "0.0.1",
-  "description": "A basic Plasmo extension.",
+  "description": "2段階認証コードを管理・自動入力するブラウザ拡張機能",
   "author": "terusibata",
   "scripts": {
     "dev": "plasmo dev",
@@ -10,6 +10,8 @@
     "package": "plasmo package"
   },
   "dependencies": {
+    "@plasmohq/storage": "^1.15.0",
+    "otplib": "^12.0.1",
     "plasmo": "0.90.5",
     "react": "18.2.0",
     "react-dom": "18.2.0"
@@ -20,12 +22,19 @@
     "@types/node": "20.11.5",
     "@types/react": "18.2.48",
     "@types/react-dom": "18.2.18",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
     "prettier": "3.2.4",
+    "tailwindcss": "^3.4.18",
     "typescript": "5.3.3"
   },
   "manifest": {
     "host_permissions": [
       "https://*/*"
+    ],
+    "permissions": [
+      "storage",
+      "activeTab"
     ]
   }
 }
